@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Partidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="loadMatches(); $event.target.complete()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-note *ngIf="loading">Cargando partidos...</ion-note>
+  <ion-text color="danger" *ngIf="errorMsg">{{ errorMsg }}</ion-text>
+
+  <ion-list *ngIf="!loading">
+    <ion-item *ngFor="let m of matches">
+      <ion-label class="ion-text-wrap">
+        <h2>{{ m.home_team }} vs {{ m.away_team }}</h2>
+      </ion-label>
+
+      <ion-input
+        type="number"
+        [(ngModel)]="m.home_goals"
+        min="0"
+        style="max-width: 64px; text-align:center"
+      ></ion-input>
+      <span style="padding: 0 6px;">-</span>
+      <ion-input
+        type="number"
+        [(ngModel)]="m.away_goals"
+        min="0"
+        style="max-width: 64px; text-align:center"
+      ></ion-input>
+
+      <ion-button size="small" (click)="actualizar(m)" style="margin-left:8px;">
+        Reportar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>
